@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-17T21:36:19.772Z",
-  "runStartedAt": "2026-12-17T21:36:02.772Z",
-  "durationMs": 16726.93,
+  "generatedAt": "2026-12-17T21:43:03.012Z",
+  "runStartedAt": "2026-12-17T21:42:51.980Z",
+  "durationMs": 10734.567,
   "runErrorCount": 0,
   "total": 4,
   "passed": 4,
@@ -13,28 +13,28 @@
       "name": "5-foot ticket matches the depth rule",
       "browser": "chromium",
       "status": "passed",
-      "durationMs": 3645,
+      "durationMs": 3735,
       "attempts": 1
     },
     {
       "name": "10-foot ticket does not match the depth rule",
       "browser": "chromium",
       "status": "passed",
-      "durationMs": 3612,
+      "durationMs": 2166,
       "attempts": 1
     },
     {
       "name": "1.5-inch ticket matches the depth rule",
       "browser": "chromium",
       "status": "passed",
-      "durationMs": 2426,
+      "durationMs": 2411,
       "attempts": 1
     },
     {
       "name": "opens the SmartTix ticket list",
       "browser": "chromium",
       "status": "passed",
-      "durationMs": 2216,
+      "durationMs": 3197,
       "attempts": 1
     }
   ]
