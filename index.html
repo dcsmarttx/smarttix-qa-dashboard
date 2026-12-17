@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartTix QA Dashboard</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0c0d11;
+      --panel: #15161c;
+      --border: #34333a;
+      --gold: #c8b57d;
+      --text: #eeedf0;
+      --muted: #aaa9b5;
+      --green: #8bd3ad;
+      --red: #f19f9b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 16px/1.6 Arial, sans-serif;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 1120px;
+      margin: auto;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav strong {
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 64px 24px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      margin: 20px 0;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    h2 {
+      font-size: 36px;
+      margin: 8px 0 16px;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .muted,
+    .intro {
+      color: var(--muted);
+    }
+
+    .intro {
+      max-width: 760px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .tag,
+    .badge {
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      font-size: 13px;
+    }
+
+    .tag {
+      color: var(--gold);
+    }
+
+    section {
+      margin-top: 48px;
+    }
+
+    .panel,
+    details {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .panel {
+      padding: 26px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    button,
+    select {
+      padding: 10px 15px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button {
+      background: var(--gold);
+      color: #17150f;
+      font-weight: bold;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    select {
+      background: #1b1c23;
+      color: var(--text);
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    summary:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .stat {
+      padding: 18px;
+      background: #1b1c23;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stat-value {
+      display: block;
+      margin-top: 8px;
+      font: 34px Georgia, serif;
+    }
+
+    .passed {
+      color: var(--green);
+    }
+
+    .failed {
+      color: var(--red);
+    }
+
+    .flaky,
+    .skipped,
+    .unknown {
+      color: var(--gold);
+    }
+
+    details {
+      margin: 14px 0;
+    }
+
+    summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--gold);
+      font-size: 24px;
+    }
+
+    details[open] > summary::after {
+      content: "−";
+    }
+
+    .suite-title {
+      flex: 1;
+    }
+
+    .suite-description {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .suite-body {
+      padding: 4px 20px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .test-case {
+      background: #111217;
+    }
+
+    .test-case summary {
+      padding: 16px;
+    }
+
+    .test-case h3 {
+      flex: 1;
+    }
+
+    .badge {
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .case-body {
+      padding: 0 18px 18px;
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .evidence-box {
+      padding: 16px;
+      background: #1b1c23;
+      border: 1px solid #292b33;
+      border-radius: 5px;
+    }
+
+    .evidence-box p {
+      margin: 8px 0 0;
+    }
+
+    .metadata {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    .notice {
+      padding: 14px;
+      background: #221e15;
+      color: #e2cc96;
+      border: 1px solid #776336;
+      border-radius: 6px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 650px) {
+      main {
+        padding: 36px 18px;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+
+      .evidence-grid {
+        grid-template-columns: 1fr;
+      }
+
+      summary {
+        padding: 16px;
+      }
+
+      .badge {
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+
+      nav a {
+        margin-left: 0;
+        margin-right: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <strong style="display:flex; align-items:center; gap:12px;">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="34"
+    height="40"
+    viewBox="0 0 40 48"
+    fill="none"
+    aria-hidden="true"
+    style="color:var(--gold); flex-shrink:0;"
+  >
+    <!-- D-shaped handle -->
+    <path
+      d="M13 4H27V9C27 13 24 16 20 16S13 13 13 9V4Z"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linejoin="round"
+    />
+
+    <!-- Shaft -->
+    <path
+      d="M20 16V31"
+      stroke="currentColor"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+
+    <!-- Shovel blade -->
+    <path
+      d="M10 30H30V35C30 40 25 44 20 46C15 44 10 40 10 35V30Z"
+      fill="currentColor"
+    />
+  </svg>
+
+  <span>SMARTTIX / QA</span>
+</strong>
+
+      <div>
+        <a href="#current-run">Current run</a>
+        <a href="#test-suites">Test suites</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      Automated quality assurance · test environment
+    </div>
+
+    <h1>
+      Repeatable tests.<br>
+      <span>Visible evidence.</span>
+    </h1>
+
+    <p class="intro">
+      A focused test harness for SmartTix browser navigation and
+      depth-based assignment. Explore each suite to see the scenario,
+      expected behavior, and outcome from the exported run.
+    </p>
+
+    <div class="tags">
+      <span class="tag">Playwright execution</span>
+      <span class="tag">Assignment dry runs</span>
+      <span class="tag">Saved run results</span>
+    </div>
+
+    <section id="current-run" class="panel">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Execution snapshot</div>
+          <h2>Current run</h2>
+        </div>
+
+        <button id="reload-button" type="button">
+          Reload results
+        </button>
+      </div>
+
+      <p id="run-info" class="muted" aria-live="polite">
+        Loading exported results…
+      </p>
+
+      <div id="notice" class="notice" role="status" hidden></div>
+
+      <div id="stats" class="stats" aria-label="Run summary"></div>
+
+      <p class="muted">
+        Login setup is excluded from test-case counts.
+        These results describe the exported run, not continuous
+        application health.
+      </p>
+    </section>
+
+    <section id="test-suites">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Inspectable test suites</div>
+          <h2>From checks to evidence.</h2>
+        </div>
+
+        <label for="result-filter">
+          Show
+          <select id="result-filter">
+            <option value="all">All outcomes</option>
+            <option value="passed">Passed</option>
+            <option value="failed">Failed</option>
+            <option value="flaky">Flaky</option>
+            <option value="skipped">Skipped</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="suite-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">Coverage boundaries</div>
+      <h2>What this run establishes.</h2>
+
+      <p class="muted">
+        This suite checks the Tickets page and selected depth-rule
+        scenarios. A passing 1.5-inch case alone does not establish
+        correct unit conversion at the five-foot boundary.
+        Unknown-depth behavior and other application features
+        remain outside this suite.
+      </p>
+
+      <p class="muted">
+        Detailed response bodies, screenshots, traces, and failure
+        messages are excluded from this website. Review the local
+        Playwright report for diagnostics.
+      </p>
+    </section>
+
+    <footer>
+      This page makes no live SmartTix API calls.
+      “Reload results” loads the saved summary; it does not run tests.
+      Run Playwright and rebuild the summary to update this dashboard.
+    </footer>
+  </main>
+
+  <script>
+    const select = selector => document.querySelector(selector);
+
+    let testCases = [];
+
+    const definitions = [
+      {
+        match: "5-foot ticket",
+        suite: "Depth-based assignment",
+        scenario: "Ticket depth is exactly 5 feet.",
+        expected:
+          "The “Depth up to 5 ft” rule matches and proposes the configured assignee.",
+        checks:
+          "Checks HTTP 200, successful dry-run response, expected ticket ID, matching rule label, and proposed user."
+      },
+      {
+        match: "10-foot ticket",
+        suite: "Depth-based assignment",
+        scenario: "Ticket depth is 10 feet.",
+        expected:
+          "The keyword-rule stage returns no_match.",
+        checks:
+          "Checks HTTP 200, successful dry-run response, expected ticket ID, and explicit no_match in the keyword trace."
+      },
+      {
+        match: "1.5-inch ticket",
+        suite: "Depth-based assignment",
+        scenario: "Ticket depth is 1.5 inches.",
+        expected:
+          "The “Depth up to 5 ft” rule matches and proposes the configured assignee.",
+        checks:
+          "Uses the assignment dry-run helper and checks the matching rule and proposed user."
+      },
+      {
+        match: "opens the SmartTix ticket list",
+        suite: "Browser navigation",
+        scenario: "An authenticated user opens the Tickets page.",
+        expected:
+          "Navigation succeeds and the ticket-search field is visible.",
+        checks:
+          "Handles collapsed navigation, clicks Tickets, checks the URL, and checks the search field."
+      }
+    ];
+
+    function makeElement(tag, text, className) {
+      const element = document.createElement(tag);
+
+      if (text !== undefined) {
+        element.textContent = text;
+      }
+
+      if (className) {
+        element.className = className;
+      }
+
+      return element;
+    }
+
+    function getStatus(test) {
+      const supported = ["passed", "failed", "flaky", "skipped"];
+
+      return supported.includes(test.status)
+        ? test.status
+        : "unknown";
+    }
+
+    function getDefinition(test) {
+      return definitions.find(
+        definition => test.name.includes(definition.match)
+      ) || {
+        suite: "Additional checks",
+        scenario: test.name,
+        expected:
+          "No descriptive expectation has been added for this test.",
+        checks:
+          "See the test source for its assertions."
+      };
+    }
+
+    function evidenceBox(label, text) {
+      const box = makeElement("div", undefined, "evidence-box");
+
+      box.append(
+        makeElement("div", label, "eyebrow"),
+        makeElement("p", text)
+      );
+
+      return box;
+    }
+
+    function outcomeDescription(status) {
+      const descriptions = {
+        passed: "All assertions in this test passed.",
+        failed:
+          "One or more assertions failed. Inspect the local report for the exact mismatch.",
+        flaky:
+          "The test failed on an earlier attempt and passed on retry.",
+        skipped:
+          "The test did not execute; no behavior was established.",
+        unknown:
+          "No recognized outcome was recorded."
+      };
+
+      return descriptions[status];
+    }
+
+    function renderStats() {
+      const container = select("#stats");
+      container.replaceChildren();
+
+      const cards = [
+        ["Test cases", testCases.length, ""],
+        [
+          "Passed",
+          testCases.filter(test => getStatus(test) === "passed").length,
+          "passed"
+        ],
+        [
+          "Failed",
+          testCases.filter(test => getStatus(test) === "failed").length,
+          "failed"
+        ],
+        [
+          "Flaky",
+          testCases.filter(test => getStatus(test) === "flaky").length,
+          "flaky"
+        ],
+        [
+          "Skipped",
+          testCases.filter(test => getStatus(test) === "skipped").length,
+          "skipped"
+        ]
+      ];
+
+      for (const [label, value, status] of cards) {
+        const card = makeElement("div", undefined, "stat");
+
+        card.append(
+          makeElement("div", label, "stat-label"),
+          makeElement("strong", String(value), `stat-value ${status}`)
+        );
+
+        container.append(card);
+      }
+    }
+
+    function renderSuites() {
+      const container = select("#suite-list");
+      const activeFilter = select("#result-filter").value;
+
+      container.replaceChildren();
+
+      const groups = new Map();
+
+      for (const test of testCases) {
+        const definition = getDefinition(test);
+
+        if (!groups.has(definition.suite)) {
+          groups.set(definition.suite, []);
+        }
+
+        groups.get(definition.suite).push({ test, definition });
+      }
+
+      let visibleSuites = 0;
+
+      for (const [suiteName, entries] of groups) {
+        const visibleEntries = entries.filter(({ test }) =>
+          activeFilter === "all" || getStatus(test) === activeFilter
+        );
+
+        if (!visibleEntries.length) {
+          continue;
+        }
+
+        visibleSuites++;
+
+        const suite = makeElement("details");
+        suite.open = true;
+
+        const suiteSummary = makeElement("summary");
+        const titleGroup = makeElement("div", undefined, "suite-title");
+
+        const passedCount = entries.filter(
+          ({ test }) => getStatus(test) === "passed"
+        ).length;
+
+        titleGroup.append(
+          makeElement("h3", suiteName),
+          makeElement(
+            "p",
+            `${visibleEntries.length} shown · ${passedCount} passed · ${entries.length} total`,
+            "suite-description"
+          )
+        );
+
+        suiteSummary.append(titleGroup);
+        suite.append(suiteSummary);
+
+        const suiteBody = makeElement("div", undefined, "suite-body");
+
+        for (const { test, definition } of visibleEntries) {
+          const status = getStatus(test);
+          const testCase = makeElement("details", undefined, "test-case");
+          const testSummary = makeElement("summary");
+
+          testSummary.append(
+            makeElement("h3", test.name),
+            makeElement("span", status, `badge ${status}`)
+          );
+
+          const caseBody = makeElement("div", undefined, "case-body");
+          const grid = makeElement("div", undefined, "evidence-grid");
+
+          grid.append(
+            evidenceBox("Scenario", definition.scenario),
+            evidenceBox("Expected behavior", definition.expected),
+            evidenceBox("Recorded outcome", outcomeDescription(status)),
+            evidenceBox("Checks in the test", definition.checks)
+          );
+
+          const duration =
+            ((Number(test.durationMs) || 0) / 1000).toFixed(2);
+
+          caseBody.append(
+            grid,
+            makeElement(
+              "div",
+              `${test.browser} · Last attempt ${duration}s · ${test.attempts} attempt(s)`,
+              "metadata"
+            )
+          );
+
+          testCase.append(testSummary, caseBody);
+          suiteBody.append(testCase);
+        }
+
+        suite.append(suiteBody);
+        container.append(suite);
+      }
+
+      if (!visibleSuites) {
+        container.append(
+          makeElement("p", "No cases match this filter.", "muted")
+        );
+      }
+    }
+
+    async function loadResults() {
+      const button = select("#reload-button");
+      const notice = select("#notice");
+
+      button.disabled = true;
+      notice.hidden = true;
+
+      try {
+        const response = await fetch("./results.json", {
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            `Results request returned HTTP ${response.status}.`
+          );
+        }
+
+        const data = await response.json();
+
+        if (
+          !Array.isArray(data.tests) ||
+          !data.tests.every(test =>
+            test && typeof test.name === "string"
+          )
+        ) {
+          throw new Error("The results file has an unexpected format.");
+        }
+
+        testCases = data.tests;
+
+        const startedAt = data.runStartedAt
+          ? new Date(data.runStartedAt).toLocaleString()
+          : "Not recorded";
+
+        const duration =
+          ((Number(data.durationMs) || 0) / 1000).toFixed(1);
+
+        const exportedAt = data.generatedAt
+          ? new Date(data.generatedAt).toLocaleString()
+          : "Not recorded";
+
+        select("#run-info").textContent =
+          `Run started: ${startedAt} · Duration: ${duration} seconds · ` +
+          `Summary exported: ${exportedAt}`;
+
+        if (data.runErrorCount > 0) {
+          notice.hidden = false;
+          notice.textContent =
+            `${data.runErrorCount} run-level error(s). ` +
+            "Review the local report before treating this run as successful.";
+        }
+
+        renderStats();
+        renderSuites();
+      } catch (error) {
+        select("#run-info").textContent = "Results unavailable.";
+        select("#stats").replaceChildren();
+        select("#suite-list").replaceChildren();
+
+        notice.hidden = false;
+        notice.textContent =
+          `${error.message} Keep results.json beside index.html ` +
+          "and open this page through your local server.";
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    select("#result-filter").addEventListener("change", renderSuites);
+    select("#reload-button").addEventListener("click", loadResults);
+
+    loadResults();
+  </script>
+</body>
+</html>
